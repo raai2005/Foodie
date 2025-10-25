@@ -20,12 +20,12 @@ st.set_page_config(
 def main():
     # Render components
     render_header()
-    ingredients = render_ingredient_input()
-    
-    if ingredients:
-        meal_suggestion = generate_meal(ingredients)
+    ingredients, img = render_ingredient_input()
+
+    if ingredients or img:
+        meal_suggestion = generate_meal(ingredients, img)
         render_meal_results(meal_suggestion)
-    
+
     render_footer()
 
 if __name__ == "__main__":

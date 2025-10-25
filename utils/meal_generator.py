@@ -20,13 +20,40 @@ def generate_meal(ingredients):
     Returns a dictionary with keys:
     'recipe_name', 'steps', 'calories', 'eco_tip'
     """
-    if not ingredients:
+def generate_meal(ingredients, img=None):
+    """
+    Generate a simple, healthy meal suggestion using Gemini API.
+    Accepts either ingredients (list) or img (image object).
+    Returns a dictionary with keys:
+    'recipe_name', 'steps', 'calories', 'eco_tip'
+    """
+    if not ingredients and img is None:
         return {
             "recipe_name": "No ingredients provided",
             "steps": ["Please enter some ingredients to get a recipe."],
             "calories": "N/A",
             "eco_tip": "N/A"
         }
+    
+    # Construct prompt for text or image
+    if ingredients:
+        prompt = f"""
+You are a helpful AI chef. Create a simple, healthy recipe using these ingredients: {', '.join(ingredients)}.
+
+Requirements:
+1. Recipe should be 3-4 easy steps maximum.
+2. Include an approximate calorie count for the entire dish.
+3. Add an eco-friendly cooking tip (e.g., reducing waste, reusing leftovers).
+4. Output strictly as JSON with keys:
+   - "recipe_name": string
+   - "steps": list of strings
+   - "calories": string or number
+   - "eco_tip": string
+
+**Only output JSON. No extra explanations.**
+"""
+    elif img is not None:
+        prompt = "Analyze the image and list the ingredients you see. Then create a simple, healthy recipe using those ingredients. Respond only with valid JSON: { 'recipe_name': str, 'steps': [str], 'calories': str, 'eco_tip': str }"
 
     # Configure Gemini API
     api_key = os.getenv("GEMINI_API_KEY")
@@ -42,21 +69,11 @@ def generate_meal(ingredients):
     genai.configure(api_key=api_key)
 
     # Construct a clear structured prompt
-    prompt = f"""
-You are a helpful AI chef. Create a simple, healthy recipe using these ingredients: {', '.join(ingredients)}.
-
-Requirements:
-1. Recipe should be 3-4 easy steps maximum.
-2. Include an approximate calorie count for the entire dish.
-3. Add an eco-friendly cooking tip (e.g., reducing waste, reusing leftovers).
-4. Output strictly as JSON with keys:
-   - "recipe_name": string
-   - "steps": list of strings
-   - "calories": string or number
-   - "eco_tip": string
-
-**Only output JSON. No extra explanations.**
-"""
+    model = genai.GenerativeModel("gemini-2.5-flash")
+    if img is not None:
+        response = model.generate_content([prompt, img])
+    else:
+        response = model.generate_content(prompt)
 
     try:
         # Use 'gemini-1.0-flash' model (usually available for free tier)
