@@ -1,4 +1,4 @@
-# 🍱 FoodAI — Healthy Meal Recommender from Leftovers
+# 🍱 Foodie — Healthy Meal Recommender from Leftovers
 
 [![Made with Python](https://img.shields.io/badge/Made%20with-Python-3776AB?logo=python)](https://www.python.org/)
 [![Built with Streamlit](https://img.shields.io/badge/Built%20with-Streamlit-FF4B4B?logo=streamlit)](https://streamlit.io/)
@@ -10,9 +10,9 @@
 
 ## 🧠 Overview
 
-**FoodAI** is an AI-powered mini-app built to make cooking simple, healthy, and sustainable. It’s designed for **working professionals who live alone** and often don’t know what to cook.
+**Foodie** is an AI-powered mini-app built to make cooking simple, healthy, and sustainable. It's designed for **working professionals who live alone** and often don't know what to cook.
 
-Simply type the ingredients you have — and FoodAI will instantly generate:
+Simply type the ingredients you have — and Foodie will instantly generate:
 
 - 🥘 a **real, easy recipe** (3–4 steps max),
 - 🔥 an **approximate calorie count**, and
@@ -55,8 +55,8 @@ Simply type the ingredients you have — and FoodAI will instantly generate:
 ### 1️⃣ Clone the Repository
 
 ```bash
-git clone https://github.com/yourusername/FoodAI.git
-cd FoodAI
+git clone https://github.com/yourusername/Foodie.git
+cd Foodie
 ```
 
 ### 2️⃣ Install Dependencies
@@ -85,7 +85,7 @@ streamlit run app.py
 ## 📁 Project Structure
 
 ```
-FoodAI/
+Foodie/
 │
 ├── app.py                  # Main Streamlit file that combines all components
 ├── README.md

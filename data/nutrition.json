@@ -1,0 +1,24 @@
+{
+    "basic_ingredients": {
+        "rice": {
+            "calories_per_100g": 130,
+            "portion_size": "1 cup cooked",
+            "portion_calories": 205
+        },
+        "egg": {
+            "calories_per_100g": 155,
+            "portion_size": "1 large",
+            "portion_calories": 70
+        },
+        "tomato": {
+            "calories_per_100g": 18,
+            "portion_size": "1 medium",
+            "portion_calories": 22
+        },
+        "spinach": {
+            "calories_per_100g": 23,
+            "portion_size": "1 cup raw",
+            "portion_calories": 7
+        }
+    }
+}
